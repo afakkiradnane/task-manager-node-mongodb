@@ -1,6 +1,6 @@
 services:
   app:
-    build: .
+    image: afakkiradnane/task-manager-app:latest
     container_name: task-manager-app
     restart: unless-stopped
     ports:
