@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — Gestionnaire de tâches</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="logo">✓</div>
+      <div>
+        <p class="eyebrow">ORGANISEZ VOTRE JOURNÉE</p>
+        <h1>TaskFlow</h1>
+        <p class="subtitle">Les petites étapes font les grandes réussites.</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2>Ajouter une tâche</h2>
+      <form action="/tasks" method="POST" class="add-form">
+        <input type="text" name="title" maxlength="120" placeholder="Ex. Préparer la présentation..." required>
+        <button type="submit">Ajouter <span>＋</span></button>
+      </form>
+      <% if (error) { %><p class="error"><%= error %></p><% } %>
+    </section>
+
+    <section class="tasks-section">
+      <div class="section-heading">
+        <h2>Ma liste</h2>
+        <span class="count"><%= tasks.length %> tâche(s)</span>
+      </div>
+      <% if (tasks.length === 0) { %>
+        <div class="empty">
+          <div class="empty-icon">✦</div>
+          <h3>Tout commence ici</h3>
+          <p>Ajoutez votre première tâche pour vous lancer.</p>
+        </div>
+      <% } else { %>
+        <div class="task-list">
+          <% tasks.forEach(task => { %>
+            <article class="task <%= task.completed ? 'completed' : '' %>">
+              <form action="/tasks/<%= task._id %>/toggle" method="POST">
+                <button class="check" type="submit" aria-label="Changer le statut"><%= task.completed ? '✓' : '' %></button>
+              </form>
+              <div class="task-content">
+                <span class="task-title"><%= task.title %></span>
+                <small><%= task.completed ? 'Terminée' : 'À faire' %></small>
+              </div>
+              <form action="/tasks/<%= task._id %>/delete" method="POST" onsubmit="return confirm('Supprimer cette tâche ?')">
+                <button class="delete" type="submit" aria-label="Supprimer">×</button>
+              </form>
+            </article>
+          <% }) %>
+        </div>
+      <% } %>
+    </section>
+    <footer>TaskFlow · Node.js + MongoDB</footer>
+  </main>
+</body>
+</html>
